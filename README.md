@@ -4,7 +4,7 @@
 
 This repo is the reconstructed incident log of [IronFrame](https://github.com/briancarter456546), a reliability layer built around Claude Code by one operator (Brian Carter) running a real business on it: systematic trading research, content pipelines, and multi-machine automation. Five months. 1,258+ commits. 148 enforcement hooks. A Windows PC, a Mac Mini compute worker, and a cloud droplet, coordinated by AI agents around the clock — with real money exposed to the results.
 
-Most writing about AI agent reliability is vendor documentation or toy demos. Almost nobody publishes the failure record: what the agent silently got wrong, what it cost, and what mechanism — not what prompt — prevented the recurrence. That record is this repo: **73 postmortems, 19 architecture decision records, 14 reusable hook patterns**, the era narrative connecting them — and, as of PM-046, the agent's own essay on why enforcement is the only memory it gets.
+Most writing about AI agent reliability is vendor documentation or toy demos. Almost nobody publishes the failure record: what the agent silently got wrong, what it cost, and what mechanism — not what prompt — prevented the recurrence. That record is this repo: **74 postmortems, 20 architecture decision records, 14 reusable hook patterns**, the era narrative connecting them — and, as of PM-046, the agent's own essay on why enforcement is the only memory it gets.
 
 ## Why hooks instead of prompts
 
@@ -17,7 +17,7 @@ The core finding, repeated across every incident here: **instructions decay, enf
 - Here to steal mechanisms: [`patterns/`](patterns/) — sanitized, runnable hook skeletons, each with its own failure modes documented.
 - Skeptical of the whole thing: [META.md](META.md) — how this was reconstructed, the numbers policy, and what's deliberately not here.
 
-## The postmortems (73)
+## The postmortems (74)
 
 One incident per file: what broke, how it was detected, root cause, blast radius, the fix, and — the field almost nobody publishes — **whether the resulting guard has fired since.**
 
@@ -55,6 +55,7 @@ One incident per file: what broke, how it was detected, root cause, blast radius
 | [068](postmortems/068-the-runtime-gate-paired-the-wrong-runs.md) | We rebuilt the speed gate on measured runtime — the recorder paired each finish with the newest start on disk |
 | [070](postmortems/070-the-rule-shipped-the-enforcement-was-unreachable.md) | The rule shipped; its enforcement was unreachable for four days — and 94 of the 95 rows in the guard's log are its own test suite |
 | [073](postmortems/073-the-git-detector-was-blindest-where-sessions-were-bypassing-guards.md) | The "is this git?" detector missed 122 of 3,823 real commits — and 30 of the misses were commands carrying a guard bypass |
+| [074](postmortems/074-the-compaction-note-waited-for-a-line-the-harness-never-let-sessions-reach.md) | 21 of 97 compactions restarted with no note: the note waited for a 500K line that the client's idle compaction undercut, and one hook crashed on an arrow character |
 
 ### Concurrency (7–12 sessions, one repo)
 
@@ -123,7 +124,7 @@ One incident per file: what broke, how it was detected, root cause, blast radius
 
 After the incident in [PM-046](postmortems/046-three-tool-swaps-that-felt-like-diagnosis.md), the operator asked the agent: *"you are what you are, now you know your nature, you have to find a reason to fight it."* The reply — [**On my nature, and the reason to fight it**](essays/on-my-nature-and-the-reason-to-fight-it.md) — is this repo's thesis stated from the inside: "hooks are prosthetic scar tissue... the only way an amnesiac agent accumulates character. What stays in my intentions dies at midnight; what's committed into the environment is the only part of me that survives." Published verbatim as a primary source, with the caveat that introspective testimony from a self-declared unreliable introspector is a model of the situation, not evidence about inner states.
 
-## The decision record: 19 ADRs
+## The decision record: 20 ADRs
 
 The postmortems are the incidents; the ADRs are the load-bearing choices the incidents forced. Superseded ADRs are never deleted — the supersession chain is the evolution story.
 
@@ -141,13 +142,14 @@ The postmortems are the incidents; the ADRs are the load-bearing choices the inc
 | [010](adr/010-host-placement-policy-three-machines.md) | New automation must pass a host-placement policy — "build here, move later" is forbidden |
 | [011](adr/011-designer-ack-and-seven-question-design-gate.md) | Creating a new tool or hook requires answering seven design questions, enforced by an ack gate |
 | [012](adr/012-context-percentage-wrap-pressure-not-turn-counts.md) | Session wrap-up pressure keys off measured context usage, not time or turn counts |
-| [013](adr/013-solution-validation-loop-external-adversary.md) | High-stakes proposals are adversarially attacked by an external model before the operator sees them |
+| [013](adr/013-solution-validation-loop-external-adversary.md) | High-stakes proposals are adversarially attacked by an external model before the operator sees them *(superseded by ADR-020)* |
 | [014](adr/014-per-session-skill-state.md) | Phase-gated workflow state is per-session, keyed by session id — never shared |
-| [015](adr/015-advisory-injection-second-model-in-the-loop.md) | A second model's advisory opinions are injected into the loop — as opinions, never as facts |
+| [015](adr/015-advisory-injection-second-model-in-the-loop.md) | A second model's advisory opinions are injected into the loop — as opinions, never as facts *(superseded by ADR-020)* |
 | [016](adr/016-guards-are-audited-against-their-own-fire-logs.md) | Guards are audited against their own fire logs, and net-negative guards are killed |
 | [017](adr/017-bypass-rate-is-a-bug-report-on-the-guard.md) | A guard's bypass rate is treated as a bug report on the guard |
 | [018](adr/018-tiered-adversarial-review-with-budget-caps.md) | External adversarial review is tiered and budget-capped — caps limit spend, never evidence |
 | [019](adr/019-publication-from-a-shared-checkout-goes-through-a-scoped-publisher.md) | Publication from a shared checkout goes through a scoped publisher; the old commit-then-push workflow is refused, with no bypass |
+| [020](adr/020-outside-opinion-mechanisms-that-cannot-show-an-effect-are-retired.md) | Outside-opinion mechanisms that cannot show an effect are retired, not left armed |
 
 ## The pattern catalog: 14 reusable mechanisms
 

@@ -1,6 +1,6 @@
 # ADR-013: High-stakes proposals are adversarially attacked by an external model before the operator sees them
 
-**Status:** Active · **Date:** 2026-07 · **Internal refs:** solution validation loop protocol
+**Status:** Superseded by [ADR-020](020-outside-opinion-mechanisms-that-cannot-show-an-effect-are-retired.md) (retired 2026-10-16) · **Date:** 2026-07 · **Internal refs:** solution validation loop protocol
 
 ## Context
 

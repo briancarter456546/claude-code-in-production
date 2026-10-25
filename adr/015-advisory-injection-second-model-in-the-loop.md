@@ -1,6 +1,6 @@
 # ADR-015: A second model's advisory opinions are injected into the loop — as opinions, never as facts
 
-**Status:** Active · **Date:** 2026-07 · **Internal refs:** advisory-mode Stop hook + scorer
+**Status:** Superseded by [ADR-020](020-outside-opinion-mechanisms-that-cannot-show-an-effect-are-retired.md) (retired 2026-10-16) · **Date:** 2026-07 · **Internal refs:** advisory-mode Stop hook + scorer
 
 ## Context
 
