@@ -66,12 +66,13 @@ Corollary to 3: **when the block's remedy is worse than the violation, fix the r
 
 ## Where we run it
 
-Three gates have used it:
+Three gates have used it, one of them twice:
 
 | gate | outcome |
 |---|---|
 | review-budget caps | graduated to enforce in 3 days, from its own measure data — then its thresholds were raised to a flat 100 by ruling two days later |
 | explore-plan receipts | **shadowed 26 days against an intended 3–4 day window**, 1,094 rows none of them judged, pass condition never once satisfiable |
 | end-of-turn report shape | retired **10 days early** — not by review, but because the human noticed the defect the shadowed check had been counting all along |
+| end-of-turn report shape, second run | **still running 15 days past a written end date** at last count, 507 would-blocks, its blind rating not on record ([PM-076](../postmortems/076-the-shadow-experiment-that-promised-to-delete-itself.md)) |
 
-Scoreboard: **1 of 3 exited on its own evidence — and none of the three was ended by the scheduled review that was supposed to end it** (that one graduated eleven days early on a ruling, not on its deadline). Shadow mode is still the right default for a new gate. Ship it with an expiry the gate itself enforces, a mode all sessions resolve identically, per-check granularity, and a scheduled reading of rows — not counts — or it is just a decision tree that exits 0.
+Scoreboard: **1 of 4 runs exited on its own evidence — and none was ended by the scheduled review that was supposed to end it** (that one graduated eleven days early on a ruling, not on its deadline). The second report-shape run carried the most careful stopping rule of the four, in a comment the hook never reads. A date only counts as an expiry if code acts on it. Shadow mode is still the right default for a new gate. Ship it with an expiry the gate itself enforces, a mode all sessions resolve identically, per-check granularity, and a scheduled reading of rows — not counts — or it is just a decision tree that exits 0.

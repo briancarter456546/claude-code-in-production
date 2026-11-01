@@ -36,6 +36,8 @@ Four days of dead sync-deployed automation; days of five silently-dead hooks; on
 
 The exec-bit pre-commit check has caught fresh `100644` shell scripts repeatedly — Windows authorship keeps producing them; the check keeps them from traveling. The cwd class is covered by the dispatcher's self-test. No repeat of the multi-day silent variants.
 
+**Amendment, 2026-11-01: the class came back through the tool built to make publishing safer.** Our scoped publisher ([ADR-019](../adr/019-publication-from-a-shared-checkout-goes-through-a-scoped-publisher.md)) builds commits with git plumbing, which does not fire pre-commit hooks. It carried its own secret scan across, but not the exec-bit check above, and on Windows it stamped every file `100644`. A commit on 2026-11-01 stripped the bit from two tracked scripts. The fix landed 3 minutes 46 seconds later: on Windows the publisher now keeps the mode already in the index. A census of modified files on the main branch since 2026-10-04 found only those two losses, so the exposure was wide and the damage small. One of the two was the sync script, restored by the fix. The other stays `100644`, and that is harmless: its logic moved into the guard dispatcher and only an old settings backup still names the file. We recorded no outage, and did not investigate further. **Moving a commit path around the hooks moves it around every check those hooks held.** List them when you do it.
+
 ## Lessons for agent-driven development
 
 1. **Cross-platform failures are mostly *silent narrowings*, not crashes.** Exec bits, locks, and cwd semantics don't error on the authoring machine — they detonate on the consuming one. Test where it runs.
