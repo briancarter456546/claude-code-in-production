@@ -4,7 +4,7 @@
 
 This repo is the reconstructed incident log of [IronFrame](https://github.com/briancarter456546), a reliability layer built around Claude Code by one operator (Brian Carter) running a real business on it: systematic trading research, content pipelines, and multi-machine automation. Five months. 1,258+ commits. 148 enforcement hooks. A Windows PC, a Mac Mini compute worker, and a cloud droplet, coordinated by AI agents around the clock — with real money exposed to the results.
 
-Most writing about AI agent reliability is vendor documentation or toy demos. Almost nobody publishes the failure record: what the agent silently got wrong, what it cost, and what mechanism — not what prompt — prevented the recurrence. That record is this repo: **76 postmortems, 20 architecture decision records, 14 reusable hook patterns**, the era narrative connecting them — and, as of PM-046, the agent's own essay on why enforcement is the only memory it gets.
+Most writing about AI agent reliability is vendor documentation or toy demos. Almost nobody publishes the failure record: what the agent silently got wrong, what it cost, and what mechanism — not what prompt — prevented the recurrence. That record is this repo: **77 postmortems, 20 architecture decision records, 14 reusable hook patterns**, the era narrative connecting them — and, as of PM-046, the agent's own essay on why enforcement is the only memory it gets.
 
 ## Why hooks instead of prompts
 
@@ -17,7 +17,7 @@ The core finding, repeated across every incident here: **instructions decay, enf
 - Here to steal mechanisms: [`patterns/`](patterns/) — sanitized, runnable hook skeletons, each with its own failure modes documented.
 - Skeptical of the whole thing: [META.md](META.md) — how this was reconstructed, the numbers policy, and what's deliberately not here.
 
-## The postmortems (76)
+## The postmortems (77)
 
 One incident per file: what broke, how it was detected, root cause, blast radius, the fix, and — the field almost nobody publishes — **whether the resulting guard has fired since.**
 
@@ -58,6 +58,7 @@ One incident per file: what broke, how it was detected, root cause, blast radius
 | [074](postmortems/074-the-compaction-note-waited-for-a-line-the-harness-never-let-sessions-reach.md) | 21 of 97 compactions restarted with no note: the note waited for a 500K line that the client's idle compaction undercut, and one hook crashed on an arrow character |
 | [075](postmortems/075-the-sign-in-service-restarted-555000-times-and-nothing-said-so.md) | A hardened service crash-looped about 555,000 times behind a working fallback; its alert failed inside its own safety net and the fix waited 33 days with no owner |
 | [076](postmortems/076-the-shadow-experiment-that-promised-to-delete-itself.md) | A log-only experiment wrote its own deadline in capitals, in a comment the hook never reads, and ran 15 days past it |
+| [077](postmortems/077-the-price-updater-only-appended-so-splits-looked-like-crashes.md) | An append-only price updater never saw the vendor re-base history, so seven fund splits looked like crashes and a live gate flipped; found by accident while writing an explainer |
 
 ### Concurrency (7–12 sessions, one repo)
 

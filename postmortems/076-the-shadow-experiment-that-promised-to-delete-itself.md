@@ -59,6 +59,8 @@ Low so far, which is part of why it survived.
 
 There is no guard yet. This is the fourth shadow run we have documented, and the second on these same four checks.
 
+**Update 2026-11-08:** still open. The flag file is unchanged since it was written on 2026-10-03, and the four checks are still logging instead of blocking, now 22 days past the written end date. The task to enforce the expiry in code is open and unbuilt.
+
 ## Lessons for agent-driven development
 
 1. **A deadline nothing executes is a wish.** Before trusting a stopping rule, name the process that will act on it. If the honest answer is "whoever remembers", it has no stopping rule.
