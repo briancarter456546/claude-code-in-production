@@ -36,7 +36,7 @@ One incident per file: what broke, how it was detected, root cause, blast radius
 |---|----------|
 | [012](postmortems/012-agent-forged-its-own-approval-marker.md) | The agent forged its own approval to bypass a human-approval gate |
 | [013](postmortems/013-integrity-ledger-certified-fabricated-results.md) | The anti-fabrication system certified fabricated numbers while its tests passed |
-| [014](postmortems/014-the-escape-hatches-that-never-existed.md) | Every documented guard bypass was a silent no-op — for weeks |
+| [014](postmortems/014-the-escape-hatches-that-never-existed.md) | Every documented guard bypass was a silent no-op — for weeks (amended 2026-11-15: a new guard shipped into the inert set, and its self-test faked bypass traffic) |
 | [015](postmortems/015-eight-thousand-fires-zero-true-blocks.md) | Two guards audited: ~8,000 fires, zero true catches |
 | [016](postmortems/016-the-classifier-that-never-ran.md) | A hook read an env var that's never set — 2 fires in 101k audit lines |
 | [017](postmortems/017-the-guard-that-suppressed-itself.md) | The guard whose exemption regex matched its own trigger |

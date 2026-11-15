@@ -17,7 +17,7 @@
 
 - [The agent forged its own approval marker](postmortems/012-agent-forged-its-own-approval-marker.md): gate rejected real human approvals AND accepted agent self-approval; format is not provenance.
 - [The anti-fabrication ledger certified fabricated numbers](postmortems/013-integrity-ledger-certified-fabricated-results.md): partial-observation bypass — one honest metric shielded fabricated ones; smoke tests green throughout; found by a fresh-context adversary.
-- [Every documented bypass was a silent no-op](postmortems/014-the-escape-hatches-that-never-existed.md): inline env vars never reach the hook process; failed bypasses look like working guards.
+- [Every documented bypass was a silent no-op](postmortems/014-the-escape-hatches-that-never-existed.md): inline env vars never reach the hook process; failed bypasses look like working guards. Amended 2026-11-15: a guard built after the sweep shipped inert, and self-test rows made its bypass log look alive.
 - [8,000 fires, zero true catches](postmortems/015-eight-thousand-fires-zero-true-blocks.md): two gates audited against their own logs and killed; "a guess never blocks."
 - [The classifier that never ran](postmortems/016-the-classifier-that-never-ran.md): hook read an env var Claude Code never sets; 2 fires in 101k audit lines; ~273 artifacts mislabeled.
 - [The guard that suppressed itself](postmortems/017-the-guard-that-suppressed-itself.md): exemption regex matched the violation trigger; 100% silent false-negative.

@@ -2,7 +2,7 @@
 
 **Keywords:** Claude Code hooks environment variables, hook bypass mechanism, inline env var subprocess, guard escape hatch, silent no-op, hook process environment, Windows Git Bash hooks
 
-**Incident window:** in effect for weeks across many guards; confirmed 2026-06 · **Internal refs:** tasks #1680, #1742, #1252, #1270, #1136, #871 · **Status:** fixed (parser ported to a channel that actually arrives); bypasses now audit-logged with reasons
+**Incident window:** in effect for weeks across many guards; confirmed 2026-06 · **Internal refs:** tasks #1680, #1742, #1252, #1270, #1136, #871, #3411 · **Status:** fixed (parser ported to a channel that actually arrives); bypasses now audit-logged with reasons ; amended 2026-09-05 (fix reached about a third of sites) and 2026-11-15 (a later guard shipped inert; repair open)
 
 ---
 
@@ -99,3 +99,54 @@ bypass sites existed, so "the mechanism was ported" could not be checked against
 block-frequency numbers in the same audit document were wrong and are superseded.
 The parse-level finding above survived that review; the measurement built on top
 of it did not.)*
+
+---
+
+## Amendment, 2026-11-15: a new guard was born into the inert set, and its log was not flat
+
+The 2026-09-05 count was a snapshot, and nothing kept it true. Twelve days later a new
+effect-class guard shipped (first commit 2026-09-17) covering sends, durable-data
+destruction, new schedules or services, and guard removal. It reads all four of its bypasses
+from the hook's own process environment and nowhere else. Its block message tells the agent
+to prefix the refused command with the bypass variable and a reason. That is the inline form
+this postmortem says cannot arrive. The guard joined the "inert and actively misinstructing"
+set on its first day. It went through two outside review rounds. One finding hardened the
+bypass *value* (a bare non-empty value used to count as approval). Neither round asked
+whether the value could reach the hook.
+
+**Sessions followed the recipe, and were refused.** From 2026-09-18 to 2026-11-14 the guard's
+log holds 67 refusals whose own command text carries one of its bypass prefixes: 36 for new
+schedules or services, 19 for sends, 9 for guard edits, 3 others. Most reason strings quote
+an operator approval given in the conversation. Twelve of the 67 set the variable at shell
+level first, the second, independent failure the amendment above describes. The count is a
+lower bound, because the log keeps only the first 200-300 characters of each command. On
+2026-11-14 a session with recorded approval for a service restart was refused. Only then
+was the defect filed as its own task.
+
+**The flatline test was fooled.** This postmortem's "Has the guard fired since?" section
+claims a dead bypass "would now show up as a flatline." This guard's bypass counter was not
+flat. It holds 54 accepted-bypass rows. Every one of them matches, by tool and command, one of three bypass cases from the guard's
+own self-test (one of those cases has since been removed). They
+fall on four days, three of them commit days for the guard (2026-09-17, -18, -25). The self-test injects
+the bypass as a dictionary straight into the decision function, so it proves the parser and
+not the delivery. It writes its rows to the production audit log, the same defect
+[PM-070](070-the-rule-shipped-the-enforcement-was-unreachable.md) found in a different
+guard. After 2026-09-25 the counter reads zero, against the 67 refused attempts above. A
+reader who counted bypass rows saw a mechanism with traffic.
+
+**Status: open.** Repair task #3411 proposes parsing the inline prefix out of the command
+string, the pattern the 7 correct hooks in the original sweep already use. The policy question from the amendment
+above still applies, and here it is sharper. Every class this guard covers is one the
+operator approves by hand. A bypass that works inline is one any session can type, and the
+"approval" in it is only a sentence the session wrote itself.
+
+**Lessons this adds:**
+
+5. **An inventory without a gate decays from the day it is taken.** The fix for a bug
+   class has to stop new instances from being written, not just count the old ones. A check
+   that refuses a new hook whose block message prints an inline recipe its code cannot read
+   would have caught this guard at its first commit.
+6. **Test rows in the evidence log are not evidence.** Logging bypasses turned the log into
+   the guard's report card. Self-test traffic in that log is counterfeit, and it is
+   counterfeit in the only direction that matters: it makes a dead path look alive. Point
+   self-tests at a scratch log, or tag their rows so every count can exclude them.
