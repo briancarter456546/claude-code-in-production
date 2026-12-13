@@ -2,7 +2,7 @@
 
 **Keywords:** headless agent CLI, AI code review automation, permission mode request-review, silent tool denial, exit code 0 false success, LLM reviewer verification, argv length limit Windows, stream-json stdin, review audit ledger
 
-**Incident date:** 2026-09-05 · **Internal refs:** #2607 · **Status:** fixed (transport rewritten; output size now checked); the historical population of affected reviews is unrecoverable and is documented, not repaired
+**Incident date:** 2026-09-05 · **Internal refs:** #2607 · **Status:** fixed (transport rewritten; output size now checked); the historical population of affected reviews is unrecoverable and is documented, not repaired · **Amended 2026-12-13:** the rewritten transport cut the end off a 236 KB packet without an error, and the reviewer can read files when given a folder (see the amendment below)
 
 ---
 
@@ -52,5 +52,31 @@ The size check has rejected zero dispatches since it landed, which is the weakes
 3. **Bookkeeping that counts dispatches counts intentions.** A ledger, a quota, and a tier accounting can all agree with each other and be jointly wrong when they share one unverified input. Count artifacts, not calls.
 4. **When a tool forces you to inline material, expect a size cliff, and expect the cheap workaround to be "send less."** That workaround silently repeals the "files, not summaries" rule the review process depends on. Fix the transport instead.
 5. **Retired failure modes leave a population, not a bug.** The fix does not repair the reviews that never happened. Publishing the affected window and demoting unverifiable rows is the honest remedy.
+
+---
+
+## Amendment, 2026-12-13: the transport with "no length limit" cut the end off a large packet, and the reviewer could read files after all
+
+Two statements in this postmortem turned out to be wrong, both found on 2026-11-25 while using the same seat for a long synthesis.
+
+**The stdin transport has a size limit.** The fix above says the streaming input "reads the prompt from stdin, so there is no length limit", on the strength of one 71,977-character delivery. A packet of 235,652 bytes (231,654 characters, 13 labelled sections) went through the same transport. The reviewer wrote a full 24,739-byte synthesis. Its opening section said the input had been cut: the eleventh section stopped mid-sentence and the last two were missing.
+
+We then sent a probe: the same material with an instruction on top to return the last 20 words received and every section heading, 235,901 bytes in all (231,903 characters). The reply's last words ended in a literal marker reading `<truncated 42073 bytes>`. It listed 11 of the 13 headings. A sentinel line at the very end of the packet did not come back. So 42,073 bytes were removed from the end and about 193,800 bytes arrived. This is one probe of one packet. We did not find where the limit sits, and two smaller packets sent afterwards (169,747 and 181,416 characters) were not probed for the marker.
+
+Nothing on our side reported it. The process exited normally and the reply was long. The only notice was the reviewer's own paragraph, and that depended on the model choosing to say so. An internal note first recorded the loss as "the middle" of the input; the probe shows the end.
+
+**The reviewer can read files when it is given a folder.** "What broke" says the reviewer could not read files in headless mode. That holds only when the CLI is started with no directory grant. Started with one folder added to its workspace, the same CLI used its file-viewing tool with no permission prompt. Shell commands were still refused. A single run read seven files totalling 230,470 characters. The prompt required the last eight words of each file as proof, and all seven match the files on disk.
+
+That route removes the reason material was inlined in the first place. It also restores "files, not summaries" in its literal form.
+
+**What is not fixed.** As of 2026-12-13 the dispatch wrapper for this seat still has no check on input size and no option to pass a folder. Its header still says the transport has no length limit. The file-reading run was done with a separate script. Any review packet over the limit sent through the wrapper will be cut the same way and filed as a normal review.
+
+**Lessons added.**
+
+- **One successful delivery sets a floor, not the absence of a ceiling.** "No length limit" was written after a single packet a third the size of the one that was cut.
+- **Ask the reader to prove the end arrived.** A sentinel at the end of the packet, or the last words of each file, turns silent truncation into a visible failure. The output contract in lesson 2 checked the reply; this checks the input as received.
+- **Re-test a tool's stated limits when its launch options change.** "Cannot read files" was true for one way of starting the CLI and was recorded as a property of the tool.
+
+---
 
 Related: [PM-050](050-the-review-process-failed-its-own-review.md) is the review law this seat serves, and [ADR-018](../adr/018-tiered-adversarial-review-with-budget-caps.md) the decision behind it. [PM-032](032-exit-zero-wrong-answer.md) is the same exit-code-as-evidence mechanism inside a compute job. [ADR-013](../adr/013-solution-validation-loop-external-adversary.md) is why an external adversary sits in the loop at all.

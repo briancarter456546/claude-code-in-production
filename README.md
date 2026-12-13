@@ -4,7 +4,7 @@
 
 This repo is the reconstructed incident log of [IronFrame](https://github.com/briancarter456546), a reliability layer built around Claude Code by one operator (Brian Carter) running a real business on it: systematic trading research, content pipelines, and multi-machine automation. Five months. 1,258+ commits. 148 enforcement hooks. A Windows PC, a Mac Mini compute worker, and a cloud droplet, coordinated by AI agents around the clock — with real money exposed to the results.
 
-Most writing about AI agent reliability is vendor documentation or toy demos. Almost nobody publishes the failure record: what the agent silently got wrong, what it cost, and what mechanism — not what prompt — prevented the recurrence. That record is this repo: **80 postmortems, 20 architecture decision records, 14 reusable hook patterns**, the era narrative connecting them — and, as of PM-046, the agent's own essay on why enforcement is the only memory it gets.
+Most writing about AI agent reliability is vendor documentation or toy demos. Almost nobody publishes the failure record: what the agent silently got wrong, what it cost, and what mechanism — not what prompt — prevented the recurrence. That record is this repo: **81 postmortems, 20 architecture decision records, 14 reusable hook patterns**, the era narrative connecting them — and, as of PM-046, the agent's own essay on why enforcement is the only memory it gets.
 
 ## Why hooks instead of prompts
 
@@ -17,7 +17,7 @@ The core finding, repeated across every incident here: **instructions decay, enf
 - Here to steal mechanisms: [`patterns/`](patterns/) — sanitized, runnable hook skeletons, each with its own failure modes documented.
 - Skeptical of the whole thing: [META.md](META.md) — how this was reconstructed, the numbers policy, and what's deliberately not here.
 
-## The postmortems (80)
+## The postmortems (81)
 
 One incident per file: what broke, how it was detected, root cause, blast radius, the fix, and — the field almost nobody publishes — **whether the resulting guard has fired since.**
 
@@ -62,6 +62,7 @@ One incident per file: what broke, how it was detected, root cause, blast radius
 | [078](postmortems/078-the-guards-were-published-the-wiring-never-left-one-machine.md) | Sessions published 26 new guard scripts but not the hook configuration that switches them on; for 50 days 21 hooks were wired only in one machine's working tree |
 | [079](postmortems/079-the-mail-fallback-dropped-the-attachment-and-reported-success.md) | A mail fallback removed an over-size attachment and still returned success; the sealing tool's fail-closed check passed and a checkpoint row recorded an off-site backup that was never delivered |
 | [080](postmortems/080-the-supervisor-typed-the-pass-marks-and-three-of-eight-were-wrong.md) | The supervising agent typed its own pass marks on a review monitor; an outside reviewer found 3 of 8 contradicted the replies they summarised, and the gate accepted any truthy flag with no reply file |
+| [081](postmortems/081-the-export-script-quit-a-powerpoint-it-did-not-start.md) | An export script asked for a private PowerPoint, got the operator's running one, and quit it; the guard built the next day matched on words and refused its own test runner before a syntax-tree version shipped with seven listed limits |
 
 ### Concurrency (7–12 sessions, one repo)
 
@@ -97,7 +98,7 @@ One incident per file: what broke, how it was detected, root cause, blast radius
 | [033](postmortems/033-production-degraded-politely.md) | A cron that never once succeeded; a WARNING that lasted six days |
 | [034](postmortems/034-windows-kills-guards-quietly.md) | Three ways Windows quietly killed cross-platform automation |
 | [049](postmortems/049-the-same-orders-submitted-twice-and-the-journal-that-kept-erasing-itself.md) | The publisher submitted the same orders twice — and the journal that would have shown it was wiped every 30 minutes |
-| [051](postmortems/051-the-reviewer-that-read-nothing-and-exited-zero.md) | The external AI reviewer read nothing, wrote nothing, and exited 0 — the ledger logged a successful review |
+| [051](postmortems/051-the-reviewer-that-read-nothing-and-exited-zero.md) | The external AI reviewer read nothing, wrote nothing, and exited 0 — the ledger logged a successful review (amended 2026-12-13: the replacement transport cut the end off a 236 KB packet without an error) |
 | [053](postmortems/053-the-approval-landed-in-a-copy-the-guard-never-read.md) | The approval landed in a copy nothing reads — the guard kept demanding what the agent had just done |
 | [057](postmortems/057-the-isolated-worktree-was-isolated-from-the-fixes-too.md) | The worktree session was isolated from the fixes too: a phantom empty database, pre-fix hooks, two staging areas |
 | [058](postmortems/058-windows-refused-the-nightly-jobs-and-did-not-count-them-as-missed.md) | Windows refused 11 nightly agent jobs, including the backup, and recorded zero missed runs |
