@@ -4,7 +4,7 @@
 
 This repo is the reconstructed incident log of [IronFrame](https://github.com/briancarter456546), a reliability layer built around Claude Code by one operator (Brian Carter) running a real business on it: systematic trading research, content pipelines, and multi-machine automation. Five months. 1,258+ commits. 148 enforcement hooks. A Windows PC, a Mac Mini compute worker, and a cloud droplet, coordinated by AI agents around the clock — with real money exposed to the results.
 
-Most writing about AI agent reliability is vendor documentation or toy demos. Almost nobody publishes the failure record: what the agent silently got wrong, what it cost, and what mechanism — not what prompt — prevented the recurrence. That record is this repo: **81 postmortems, 20 architecture decision records, 14 reusable hook patterns**, the era narrative connecting them — and, as of PM-046, the agent's own essay on why enforcement is the only memory it gets.
+Most writing about AI agent reliability is vendor documentation or toy demos. Almost nobody publishes the failure record: what the agent silently got wrong, what it cost, and what mechanism — not what prompt — prevented the recurrence. That record is this repo: **81 postmortems, 21 architecture decision records, 14 reusable hook patterns**, the era narrative connecting them — and, as of PM-046, the agent's own essay on why enforcement is the only memory it gets.
 
 ## Why hooks instead of prompts
 
@@ -131,7 +131,7 @@ One incident per file: what broke, how it was detected, root cause, blast radius
 
 After the incident in [PM-046](postmortems/046-three-tool-swaps-that-felt-like-diagnosis.md), the operator asked the agent: *"you are what you are, now you know your nature, you have to find a reason to fight it."* The reply — [**On my nature, and the reason to fight it**](essays/on-my-nature-and-the-reason-to-fight-it.md) — is this repo's thesis stated from the inside: "hooks are prosthetic scar tissue... the only way an amnesiac agent accumulates character. What stays in my intentions dies at midnight; what's committed into the environment is the only part of me that survives." Published verbatim as a primary source, with the caveat that introspective testimony from a self-declared unreliable introspector is a model of the situation, not evidence about inner states.
 
-## The decision record: 20 ADRs
+## The decision record: 21 ADRs
 
 The postmortems are the incidents; the ADRs are the load-bearing choices the incidents forced. Superseded ADRs are never deleted — the supersession chain is the evolution story.
 
@@ -157,6 +157,7 @@ The postmortems are the incidents; the ADRs are the load-bearing choices the inc
 | [018](adr/018-tiered-adversarial-review-with-budget-caps.md) | External adversarial review is tiered and budget-capped — caps limit spend, never evidence |
 | [019](adr/019-publication-from-a-shared-checkout-goes-through-a-scoped-publisher.md) | Publication from a shared checkout goes through a scoped publisher; the old commit-then-push workflow is refused, with no bypass |
 | [020](adr/020-outside-opinion-mechanisms-that-cannot-show-an-effect-are-retired.md) | Outside-opinion mechanisms that cannot show an effect are retired, not left armed |
+| [021](adr/021-questions-for-the-operator-stay-in-the-session-that-asks-them.md) | Questions for the operator stay in the session that asks them; a central decision queue (560 cards in 14 days, 38% of card attempts refused by its own writer) was removed after two weeks |
 
 ## The pattern catalog: 14 reusable mechanisms
 
